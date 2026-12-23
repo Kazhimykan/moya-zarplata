@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1723"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Моя зарплата</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="shell">
+<aside class="sidebar">
+ <div class="brand"><img src="icon-192.png" alt=""><div>Моя зарплата<small>Личный учёт</small></div></div>
+ <nav id="nav" aria-label="Разделы">
+ <button data-page="overview" class="active"><span>⌂</span>Обзор</button>
+ <button data-page="shifts"><span>▦</span>Смены</button>
+ <button data-page="salary"><span>₸</span>Зарплата</button>
+ <button data-page="history"><span>◷</span>История</button>
+ <button data-page="debts"><span>⇄</span>Подмены</button>
+ <button data-page="settings"><span>⚙</span>Настройки</button>
+ </nav>
+ <div class="sidebar-bottom"><span class="status-dot"></span> Данные на устройстве</div>
+</aside>
+<main>
+<header><div><p class="eyebrow" id="header-year">ЛИЧНЫЙ УЧЁТ</p><h1 id="heading">Обзор</h1></div><div class="header-actions"><button class="icon-btn" id="privacy" aria-label="Скрыть суммы" title="Скрыть суммы">◉</button><button class="secondary install" id="install" type="button">↓ Установить</button></div></header>
+<div class="toolbar"><label>Период <select id="month-select" aria-label="Месяц"></select></label><button class="secondary" id="prev-month" aria-label="Предыдущий месяц">‹</button><button class="secondary" id="next-month" aria-label="Следующий месяц">›</button><button class="secondary" id="current-month">Сегодня</button></div>
+<div id="content" aria-live="polite"></div>
+</main>
+</div>
+<dialog id="day-dialog"><form id="day-form"><div class="dialog-top"><h2 id="day-title">Смена</h2><button type="button" class="icon-btn" data-close="day-dialog" aria-label="Закрыть">×</button></div>
+<label>Статус<select name="status"><option value="">Не отмечено</option><option value="work">Рабочая смена</option><option value="half">Полсмены</option><option value="off">Выходной</option><option value="replace">Подмена (работал)</option><option value="vacation">Отпуск</option><option value="sick">Больничный</option><option value="plan">Планируемая смена</option></select></label>
+<div class="form-grid"><label>Начало<input name="start" type="time"></label><label>Конец<input name="end" type="time"></label><label>Перерыв, мин<input name="break" type="number" min="0" max="1439" step="1" value="0"></label></div>
+<label>Примечание<input name="note" maxlength="200"></label><button class="primary" type="submit">Сохранить день</button></form></dialog>
+<dialog id="install-dialog"><div class="dialog-top"><h2>Установить приложение</h2><button class="icon-btn" data-close="install-dialog" aria-label="Закрыть">×</button></div><p>Откройте сайт по HTTPS (например, GitHub Pages).</p><ol><li>Android: в Chrome нажмите ⋮ → «Установить приложение» или «На главный экран».</li><li>iPhone: в Safari нажмите «Поделиться» → «На экран Домой».</li></ol><p class="muted">Если кнопки нет, откройте сайт в обычном браузере, а не во встроенном окне мессенджера. Офлайн-режим становится доступным после загрузки файлов.</p></dialog>
+<dialog id="lock-dialog"><form id="unlock-form"><h2>Моя зарплата</h2><p class="muted">Введите PIN-код для открытия приложения.</p><label>PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="off"></label><button class="primary">Разблокировать</button><p id="pin-error" class="red" aria-live="polite"></p><p class="note">Забыли PIN? Для сброса потребуется очистить данные сайта. Используйте резервную копию.</p></form></dialog><div id="toast" role="status" hidden></div>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<script src="script.js" defer></script>
+</body></html>

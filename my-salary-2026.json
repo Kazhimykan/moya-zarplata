@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "settings": {"hide": false},
+  "months": {
+    "2026-09": {"mode":"manual","shifts":21,"advance":240000,"official":132000,"cash":347728,"deduction":0,"rate":32000,"goal":800000,"planned":0,"note":"","days":{},"entries":[],"debts":[]},
+    "2026-10": {"mode":"manual","shifts":23,"advance":250000,"official":132000,"cash":383942,"deduction":0,"rate":32000,"goal":800000,"planned":0,"note":"","days":{},"entries":[],"debts":[]},
+    "2026-11": {"mode":"manual","shifts":22.5,"advance":260000,"official":132000,"cash":263842,"deduction":67556,"rate":32000,"goal":800000,"planned":0,"note":"Удержание 67 556 ₸","days":{},"entries":[],"debts":[]}
+  }
+}
